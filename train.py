@@ -42,8 +42,8 @@ def models():
         "Huber": s(HuberRegressor(max_iter=500)),
         "KNN": s(KNeighborsRegressor(25)), "SVR": s(SVR(C=2)),
         "Decision tree": DecisionTreeRegressor(max_depth=6),
-        "Random forest": RandomForestRegressor(150, min_samples_leaf=5, n_jobs=-1, random_state=0),
-        "Extra trees": ExtraTreesRegressor(150, min_samples_leaf=5, n_jobs=-1, random_state=0),
+        "Random forest": RandomForestRegressor(60, min_samples_leaf=20, n_jobs=-1, random_state=0),
+        "Extra trees": ExtraTreesRegressor(60, min_samples_leaf=20, n_jobs=-1, random_state=0),
         "AdaBoost": AdaBoostRegressor(random_state=0),
         "Gradient boosting": GradientBoostingRegressor(random_state=0),
         "Hist gradient boosting": HistGradientBoostingRegressor(random_state=0),
@@ -93,7 +93,7 @@ def main(path):
             final.fit(fit, y[fit.index])
             bundle[(fuel, h)] = {"model": final, "name": best, "test": res[best][1],
                                  "baseline": res["No change (baseline)"][1]}
-    joblib.dump(bundle, "models.joblib", compress=3)
+    joblib.dump(bundle, "models.joblib", compress=("xz", 3))
     pd.DataFrame(rows).to_csv("leaderboard.csv", index=False)
 
 if __name__ == "__main__":
