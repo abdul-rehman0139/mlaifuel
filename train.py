@@ -49,7 +49,7 @@ def models():
         "Hist gradient boosting": HistGradientBoostingRegressor(random_state=0),
         "XGBoost": XGBRegressor(n_estimators=300, learning_rate=0.03, max_depth=4),
         "LightGBM": LGBMRegressor(n_estimators=300, learning_rate=0.03, verbose=-1),
-        "Neural net (MLP)": s(MLPRegressor((64, 32), early_stopping=True, random_state=0)),
+        "Neural net (MLP)": s(MLPRegressor(hidden_layer_sizes=(64, 32), early_stopping=True, random_state=0)),
     }
 
 def score(y, pred):
